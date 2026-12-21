@@ -6,7 +6,7 @@ import { BubbleLogo } from '@/components/ui';
 export const metadata: Metadata = { title: '隱私權政策' };
 
 const CONTACT = 'lovepeace.yuki@gmail.com';
-const UPDATED = '2026 年 11 月 3 日';
+const UPDATED = '2026 年 12 月 21 日';
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -41,6 +41,7 @@ export default function PrivacyPage() {
           <li><b>你記的帳</b>：交易、帳戶、預算、分類、固定收支、無消費日，以及分帳群組（包含你輸入的朋友名字、你的收款方式）。</li>
           <li><b>收據照片</b>：只有你選擇附上時才保存。</li>
           <li><b>偏好設定</b>：深淺色、角色、隱藏金額，存在你自己的瀏覽器裡。</li>
+          <li><b>這支裝置上的暫存</b>：為了打開時不用等，你的瀏覽器會留一份最近讀到的帳（交易、帳戶、預算、分類、分帳、固定收支、存錢目標，以及你在分帳用的名字和收款方式），最多留 7 天。在這支裝置按登出時會刪掉；換別的帳號登入也不會顯示出來。用的是共用的電腦或手機時，離開前記得按登出。</li>
         </List>
         <p>Monee 不收集位置、通訊錄或廣告識別碼。</p>
       </Section>

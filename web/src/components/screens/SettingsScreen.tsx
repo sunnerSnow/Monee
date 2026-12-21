@@ -12,6 +12,7 @@ import { monthKeyOf, monthLabel, monthTitle, shiftMonth } from '@/lib/dates';
 import { isDemo } from '@/lib/demo';
 import { forgetGoogleToken } from '@/lib/google-sheets';
 import { formatMoney, parseAmount } from '@/lib/money';
+import { savedCache } from '@/lib/saved-cache-browser';
 import { createClient } from '@/lib/supabase/client';
 import type { BudgetEntry, PnlColor } from '@/lib/types';
 import { MASCOTS, useUi, type ThemePref } from '@/lib/ui-store';
@@ -106,6 +107,8 @@ export function SettingsScreen() {
     setSigningOut(true);
     await createClient().auth.signOut();
     queryClient.clear();
+    // 記在這支手機上的資料也一起刪掉，下一個登入的人不會看到
+    savedCache.forget();
     setCategoryRows([]);
     forgetGoogleToken();
     router.replace('/login');
